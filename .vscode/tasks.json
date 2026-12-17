@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AGRI_SYNC: Board doctor (find ESP32 port)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["tools/board_doctor.py"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "shared", "clear": true}
+    },
+    {
+      "label": "AGRI_SYNC: Flash MicroPython",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["tools/flash_micropython.py"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "shared", "clear": true}
+    },
+    {
+      "label": "AGRI_SYNC: Deploy firmware to ESP32",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["tools/deploy.py"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+      "group": {"kind": "build", "isDefault": true}
+    },
+    {
+      "label": "AGRI_SYNC: Serial monitor + CLI",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["tools/monitor.py"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": true, "focus": true},
+      "isBackground": false
+    },
+    {
+      "label": "AGRI_SYNC: Run CPython tests",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "pytest", "firmware/tests", "-q"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "shared", "clear": true},
+      "group": {"kind": "test", "isDefault": true}
+    },
+    {
+      "label": "AGRI_SYNC: Install Python tools into .venv",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile", "-Command",
+        "if (-not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+      ],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "shared", "clear": true}
+    }
+  ]
+}

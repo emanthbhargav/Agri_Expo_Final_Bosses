@@ -1,0 +1,5 @@
+esptool>=5.0
+mpremote>=1.20
+pyserial>=3.5
+pytest>=8.0
+python-docx>=1.1
